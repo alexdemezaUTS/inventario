@@ -228,7 +228,7 @@ foreach ($productos as $producto) {
     </main>
 
     <footer>
-        U1. Planeación del proceso de desarrollo de softwarecd
+        U1. Planeación del proceso de desarrollo de softwarexd
         
     </footer>
 </body>
