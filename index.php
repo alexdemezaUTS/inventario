@@ -192,7 +192,7 @@ $estado = $_GET['estado'] ?? '';
     </main>
 
     <footer>
-        U1. Planeación del proceso de desarrollo de softwarecd
+        U1. Planeación del proceso de desarrollo de software
     </footer>
 </body>
 </html>
