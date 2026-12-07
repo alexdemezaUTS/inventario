@@ -68,7 +68,7 @@ jobs:
         run: php tests/test_integracion_productos.php
 
 
-      despliegue:
+     despliegue:
     name: Publicar en InfinityFree
     needs: pruebas
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
