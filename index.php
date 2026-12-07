@@ -15,6 +15,22 @@ $consulta = $conexion->query(
 $productos = $consulta->fetchAll(PDO::FETCH_ASSOC);
 
 $estado = $_GET['estado'] ?? '';
+
+$totalProductos = count($productos);
+$totalDisponibles = 0;
+$totalAgotados = 0;
+$totalUnidades = 0;
+
+foreach ($productos as $producto) {
+    $cantidad = (int) $producto['cantidad'];
+    $totalUnidades += $cantidad;
+
+    if ($cantidad > 0) {
+        $totalDisponibles++;
+    } else {
+        $totalAgotados++;
+    }
+}
 ?>
 
 <!DOCTYPE html>
@@ -35,9 +51,12 @@ $estado = $_GET['estado'] ?? '';
 <body>
     <header class="encabezado">
         <div class="contenido-encabezado">
-            <p class="etiqueta">GPDS</p>
+            <div class="marca">
+                <span class="marca-icono" aria-hidden="true">I</span>
+                <p class="etiqueta">Gestión de productos</p>
+            </div>
 
-            <h1>INVENTARIO</h1>
+            <h1>Control de inventario</h1>
 
             <p>
                 Registro y consulta de productos
@@ -46,6 +65,23 @@ $estado = $_GET['estado'] ?? '';
     </header>
 
     <main class="contenedor">
+        <section class="resumen" aria-label="Resumen del inventario">
+            <article class="tarjeta-resumen">
+                <span>Productos registrados</span>
+                <strong><?php echo $totalProductos; ?></strong>
+            </article>
+
+            <article class="tarjeta-resumen">
+                <span>Unidades disponibles</span>
+                <strong><?php echo $totalUnidades; ?></strong>
+            </article>
+
+            <article class="tarjeta-resumen">
+                <span>Con existencia</span>
+                <strong><?php echo $totalDisponibles; ?></strong>
+            </article>
+        </section>
+
         <section class="tarjeta formulario">
             <h2>Registrar producto</h2>
 
@@ -122,7 +158,7 @@ $estado = $_GET['estado'] ?? '';
                     <h2>Productos registrados</h2>
 
                     <p class="descripcion">
-                        Total: <?php echo count($productos); ?>
+                        Total: <?php echo $totalProductos; ?> · Sin existencia: <?php echo $totalAgotados; ?>
                     </p>
                 </div>
             </div>
